@@ -1,0 +1,656 @@
+/* =========================================================
+   A Little Apology — Romantic Stationery & Olive Fabric Theme
+   ========================================================= */
+
+:root {
+  --olive-base: #444d33;
+  --olive-dark: #333b25;
+  --cream-paper: #fdfaf5;
+  --cream-envelope: #f6efe4;
+  --cream-flap: #efe4d4;
+  --blush-pink: #f4d6dc;
+  --dusty-rose: #c97a8c;
+  --dusty-rose-deep: #ad5d70;
+  --ink-primary: #3b3032;
+  --ink-muted: #6e5d60;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--olive-base);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Olive Green Woven Fabric Backdrop */
+#fabricCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fabric-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(24, 29, 17, 0.34) 100%
+  );
+}
+
+/* =========================================================
+   1. OPENING SECTION — DIGITAL ENVELOPE
+   ========================================================= */
+
+.opening-section {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.opening-section.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(340px, 86vw);
+  height: 224px;
+  cursor: pointer;
+  perspective: 1100px;
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 22px 34px rgba(18, 22, 12, 0.42));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-5px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9dcc9;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 158, 132, 0.45);
+}
+
+/* Mini Letter Inside Envelope */
+.envelope-letter-preview {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  height: 185px;
+  background: var(--cream-paper);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(59, 48, 50, 0.08);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  z-index: 2;
+}
+
+.preview-header {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--dusty-rose-deep);
+  margin-bottom: 0.4rem;
+}
+
+.preview-lines {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Envelope Flaps */
+.envelope-left-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #f1e6d6;
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  border-radius: 10px 0 0 10px;
+  pointer-events: none;
+}
+
+.envelope-right-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #ede0ce;
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+  border-radius: 0 10px 10px 0;
+  pointer-events: none;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--cream-envelope);
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  border-radius: 0 0 10px 10px;
+  border-top: 1px solid rgba(190, 168, 142, 0.35);
+  pointer-events: none;
+}
+
+.envelope-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 132px;
+  z-index: 5;
+  background: var(--cream-flap);
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  border-radius: 10px 10px 0 0;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.32s;
+  pointer-events: none;
+}
+
+/* Heart Postage Stamp */
+.postage-stamp {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 50px;
+  z-index: 6;
+  transform: rotate(4deg);
+  box-shadow: 0 2px 6px rgba(59, 48, 50, 0.12);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Wax Seal */
+.wax-seal {
+  position: absolute;
+  top: 94px;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  z-index: 7;
+  filter: drop-shadow(0 4px 8px rgba(59, 48, 50, 0.22));
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+}
+
+/* Open Animation States */
+.envelope-wrapper.is-open .envelope-top-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.is-open .wax-seal {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.envelope-wrapper.is-open .postage-stamp {
+  opacity: 0.35;
+}
+
+.envelope-wrapper.is-open .envelope-letter-preview {
+  transform: translateY(-92px);
+}
+
+.envelope-caption {
+  color: var(--cream-paper);
+}
+
+.envelope-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream-paper);
+  text-shadow: 0 2px 14px rgba(18, 22, 12, 0.45);
+  margin-bottom: 0.4rem;
+}
+
+.envelope-subtitle {
+  font-size: 0.95rem;
+  color: rgba(253, 250, 245, 0.84);
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cream-paper);
+  background-color: var(--dusty-rose);
+  border: 1px solid rgba(253, 250, 245, 0.35);
+  border-radius: 999px;
+  padding: 0.9rem 2.2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(22, 26, 15, 0.34);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--dusty-rose-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(22, 26, 15, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   MAIN SCROLLABLE CONTAINER
+   ========================================================= */
+
+.main-experience {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.main-experience.visible {
+  opacity: 1;
+}
+
+/* =========================================================
+   2. APOLOGY LETTER SECTION
+   ========================================================= */
+
+.letter-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 5.5rem) 1.25rem 2.5rem;
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 660px;
+  background-color: var(--cream-paper);
+  border-radius: 14px;
+  padding: clamp(2.2rem, 5vw, 3.75rem) clamp(1.6rem, 5vw, 3.5rem);
+  box-shadow:
+    0 24px 54px rgba(18, 22, 12, 0.38),
+    0 2px 8px rgba(59, 48, 50, 0.08);
+  border: 1px solid rgba(225, 205, 198, 0.7);
+  position: relative;
+}
+
+.letter-top-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.letter-top-ornament span {
+  height: 1px;
+  width: 56px;
+  background-color: var(--blush-pink);
+}
+
+.letter-date {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--dusty-rose-deep);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.letter-salutation {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 1.5rem;
+}
+
+.letter-body p {
+  font-size: clamp(1rem, 2.2vw, 1.08rem);
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+  line-height: 1.85;
+}
+
+.letter-signoff {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(244, 214, 220, 0.75);
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.letter-signoff .signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--dusty-rose-deep);
+  margin-top: 0.25rem;
+}
+
+.scroll-cue {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--cream-paper);
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.scroll-line {
+  width: 1.5px;
+  height: 42px;
+  background: linear-gradient(to bottom, var(--cream-paper), transparent);
+}
+
+/* =========================================================
+   3. INTERACTIVE 3D FLOWER BOUQUET SCROLL STAGE
+   ========================================================= */
+
+.bouquet-section {
+  position: relative;
+  height: 290vh;
+  width: 100%;
+}
+
+.bouquet-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bouquet-stage {
+  position: relative;
+  width: min(440px, 94vw);
+  height: min(560px, 86vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bouquet-wrap-back,
+.bouquet-wrap-front {
+  position: absolute;
+  width: 340px;
+  height: 420px;
+  left: 50%;
+  top: 50%;
+  margin-left: -170px;
+  margin-top: -195px;
+  opacity: 0;
+  transform: scale(0.86) translateY(28px);
+  transition: opacity 0.2s linear;
+  pointer-events: none;
+}
+
+.bouquet-wrap-back {
+  z-index: 2;
+}
+
+.bouquet-wrap-front {
+  z-index: 20;
+  filter: drop-shadow(0 18px 28px rgba(18, 22, 12, 0.35));
+}
+
+.flowers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.flower-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+  filter: drop-shadow(0 12px 18px rgba(20, 24, 14, 0.32));
+  transform-origin: center center;
+}
+
+.flower-node svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bouquet-caption {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  width: 92%;
+  text-align: center;
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bouquet-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+  font-weight: 600;
+  color: var(--cream-paper);
+  text-shadow: 0 3px 16px rgba(18, 22, 12, 0.55);
+  margin-bottom: 0.3rem;
+}
+
+.bouquet-sub {
+  font-size: 0.94rem;
+  color: rgba(253, 250, 245, 0.9);
+  text-shadow: 0 2px 10px rgba(18, 22, 12, 0.5);
+}
+
+/* =========================================================
+   4. FINAL PAGE — WILL YOU FORGIVE ME?
+   ========================================================= */
+
+.final-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem 4.5rem;
+}
+
+.final-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--cream-paper);
+  border-radius: 18px;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.5rem, 4vw, 2.75rem);
+  text-align: center;
+  box-shadow: 0 26px 56px rgba(18, 22, 12, 0.42);
+  border: 1px solid rgba(225, 205, 198, 0.75);
+}
+
+.final-card.hidden {
+  display: none;
+}
+
+.kitten-illustration {
+  width: 176px;
+  height: 160px;
+  margin: 0 auto 1.25rem;
+}
+
+.kitten-illustration svg {
+  width: 100%;
+  height: 100%;
+}
+
+.final-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.75rem;
+}
+
+.final-subtext {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 390px;
+  margin: 0 auto 1.75rem;
+}
+
+.button-arena {
+  position: relative;
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.btn-yes {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream-paper);
+  background-color: var(--dusty-rose);
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(201, 122, 140, 0.35);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+  z-index: 2;
+}
+
+.btn-yes:hover {
+  background-color: var(--dusty-rose-deep);
+  transform: scale(1.04);
+}
+
+.btn-no {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background-color: var(--blush-pink);
+  border: 1px solid rgba(201, 122, 140, 0.35);
+  border-radius: 999px;
+  padding: 0.85rem 1.75rem;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  z-index: 3;
+}
+
+.btn-space {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 0.4rem 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.btn-space:hover {
+  color: var(--dusty-rose-deep);
+}
+
+.closing-heart {
+  margin-bottom: 1rem;
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+.closing-message {
+  font-size: 1rem;
+  color: var(--ink-primary);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.closing-footer {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--dusty-rose-deep);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 520px) {
+  .bouquet-stage {
+    transform: scale(0.84);
+  }
+}
